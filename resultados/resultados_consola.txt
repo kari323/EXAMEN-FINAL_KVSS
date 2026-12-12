@@ -1,0 +1,203 @@
+EXAMEN DE LABORATORIO CLINICO - ANALISIS REPRODUCIBLE
+Filas: glucosa=40, lotes=36, tincion=48, biopsias=240, perfiles=150
+
+PREGUNTA 1. METODOS DE GLUCOSA
+1a Pearson (analizador vs referencia): r=0.997622, IC95%=0.995475 a 0.998751, p=9.28829e-46
+null device 
+          1 
+1b Ecuacion: analizador=0.151054 + 1.03292* referencia; R2=0.99525; prediccion para 120=124.101 mg/dL
+1c Diferencia media=4.7825; IC95%=3.82634 a 5.73866; t=10.1171; gl=39; p=1.83846e-12
+1d Sesgo analizador-referencia=4.7825 mg/dL; limites Bland-Altman 95%=-1.07734 a 10.6423 mg/dL. Una correlacion alta no basta para intercambiar metodos.
+
+PREGUNTA 2. LOTES Y TINCION
+2a Medias de glucosa por lote (mg/dL):
+  lote  glucosa
+1    A  99.6583
+2    B 100.3583
+3    C 104.2917
+            Df Sum Sq Mean Sq F value   Pr(>F)    
+lote         2  149.7   74.86   22.31 7.44e-07 ***
+Residuals   33  110.8    3.36                     
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+2b Tukey HSD:
+  Tukey multiple comparisons of means
+    95% family-wise confidence level
+
+Fit: aov(formula = glucosa ~ lote, data = lotes)
+
+$lote
+       diff      lwr     upr    p adj
+B-A 0.70000 -1.13515 2.53515 0.621779
+C-A 4.63333  2.79818 6.46849 0.000002
+C-B 3.93333  2.09818 5.76849 0.000025
+
+2c ANOVA de dos vias con interaccion:
+                  Df Sum Sq Mean Sq F value   Pr(>F)    
+protocolo          1     74    73.8   2.290  0.13769    
+horas_f            2    332   166.1   5.158  0.00993 ** 
+protocolo:horas_f  2   3227  1613.4  50.094 7.55e-12 ***
+Residuals         42   1353    32.2                     
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+  protocolo horas_f intensidad
+1         A       6    140.825
+2         B       6    163.713
+3         A      12    156.262
+4         B      12    158.075
+5         A      24    159.725
+6         B      24    142.463
+2d B-A a 6 h=22.8875; B-A a 24 h=-17.2625
+RStudioGD 
+        2 
+
+PREGUNTA 3. INVASION Y GANGLIO
+3a Frecuencias:
+        ganglio
+invasion   0   1
+       0 130  19
+       1  50  41
+Porcentaje positivo por fila:
+   0    1 
+12.8 45.1 
+Frecuencia esperada minima=22.75; chi2=31.4418; gl=1; p=2.05504e-08
+3b OR cruda invasion 1 vs 0 (Wald):
+       beta          OR      IC_inf      IC_sup           p 
+1.72464e+00 5.61053e+00 2.97546e+00 1.05792e+01 9.84093e-08 
+3c OR ajustada por edad y tamano (Wald):
+       beta          OR      IC_inf      IC_sup           p 
+1.41585e+00 4.11998e+00 2.11663e+00 8.01946e+00 3.09144e-05 
+3d Redaccion sugerida: En 240 biopsias simuladas, el compromiso ganglionar fue 45.1% con invasion y 12.8% sin invasion. Tras ajustar por edad y tamano tumoral, la invasion se asocio con mayores odds de compromiso ganglionar (ORa=4.12); interpretar como asociacion, no causalidad.
+
+PREGUNTA 4. GRADO E IHQ
+4a Spearman rho=0.546439; p asintotico=4.38295e-20
+4b Kendall tau-b=0.483182; p asintotico=5.45216e-18
+4c OR por 10 puntos porcentuales de Ki-67=2.12057; IC95% Wald=1.67031 a 2.6922; p=6.70792e-10
+4d Cortes: grado 1 vs grados 2-3 y grados 1-2 vs grado 3; el modelo supone la misma OR por incremento de Ki-67 en ambos cortes.
+
+PREGUNTA 5. MITOSIS Y EXPOSICION
+5a Totales y tasas crudas por grupo:
+  invasion mitosis area_mm2 tasa_cruda
+1        0     872    418.4    2.08413
+2        1     868    273.2    3.17716
+5b-5c Modelo Poisson:
+                    Estimate Std. Error  z value    Pr(>|z|)
+(Intercept)        0.2216766 0.06182045  3.58581 3.36030e-04
+invasion_fPresente 0.2517944 0.05090913  4.94596 7.57702e-07
+ki67               0.0212522 0.00204017 10.41688 2.07659e-25
+       beta          OR      IC_inf      IC_sup           p 
+2.51794e-01 1.28633e+00 1.16417e+00 1.42131e+00 7.57702e-07 
+IRR=1.28633; cambio porcentual=28.6332%; IC95%=1.16417 a 1.42131; p=7.57702e-07
+5d Dispersion Pearson=1.05621; un valor cercano a 1 no sugiere sobredispersion importante. Si fuera alta, considerar binomial negativa (MASS::glm.nb) con offset.
+
+PREGUNTA 6. SOBREVIDA GLOBAL
+6a Fallecimientos=88; censuras=152
+Call: survfit(formula = survival::Surv(meses, evento) ~ factor(invasion, 
+    levels = c(0, 1)), data = b)
+
+                factor(invasion, levels = c(0, 1))=0 
+        time       n.risk      n.event     survival      std.err lower 95% CI upper 95% CI 
+     24.0000      87.0000      33.0000       0.7669       0.0359       0.6997       0.8405 
+
+                factor(invasion, levels = c(0, 1))=1 
+        time       n.risk      n.event     survival      std.err lower 95% CI upper 95% CI 
+     24.0000      44.0000      29.0000       0.6590       0.0522       0.5643       0.7696 
+
+RStudioGD 
+        2 
+6b Log-rank chi2=5.85795; gl=1; p=0.0155068
+Call:
+survival::coxph(formula = survival::Surv(meses, evento) ~ invasion + 
+    edad + tam_mm, data = b)
+
+  n= 240, number of events= 88 
+
+            coef exp(coef) se(coef)    z Pr(>|z|)    
+invasion 0.10603   1.11186  0.23197 0.46    0.648    
+edad     0.02494   1.02525  0.00867 2.88    0.004 ** 
+tam_mm   0.05234   1.05373  0.01152 4.54  5.6e-06 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+         exp(coef) exp(-coef) lower .95 upper .95
+invasion      1.11      0.899     0.706      1.75
+edad          1.03      0.975     1.008      1.04
+tam_mm        1.05      0.949     1.030      1.08
+
+Concordance= 0.667  (se = 0.032 )
+Likelihood ratio test= 34.3  on 3 df,   p=2e-07
+Wald test            = 33.7  on 3 df,   p=2e-07
+Score (logrank) test = 34.5  on 3 df,   p=2e-07
+
+6c HR invasion ajustada=1.11186; IC95% Wald=0.705657 a 1.75188; p=0.6476
+6d Cox.zph:
+         chisq df     p
+invasion 3.078  1 0.079
+edad     0.295  1 0.587
+tam_mm   0.191  1 0.662
+GLOBAL   3.269  3 0.352
+
+PREGUNTA 7. ALT Y AST POR SEDE
+7a Modelo simple:
+            Estimate Std. Error  t value    Pr(>|t|)
+(Intercept)  31.4800    1.56607 20.10124 3.75990e-44
+sedeB        10.2747    2.21476  4.63918 7.63568e-06
+IC95% sede B-A:
+        2.5 %  97.5 %
+sedeB 5.89803 14.6513
+7b Ajustado por edad:
+            Estimate Std. Error t value    Pr(>|t|)
+(Intercept) 19.79053   5.571952 3.55181 0.000514506
+sedeB        6.09567   2.906143 2.09751 0.037659765
+edad         0.29292   0.134139 2.18371 0.030569392
+IC95% sede B-A:
+         2.5 %  97.5 %
+sedeB 0.352455 11.8389
+7c MANOVA, prueba de Pillai por termino (orden edad y luego sede):
+           Df   Pillai approx F num Df den Df      Pr(>F)
+edad        1 0.144064  12.2867      2    146 1.17009e-05
+sede        1 0.183912  16.4511      2    146 3.60413e-07
+Residuals 147       NA       NA     NA     NA          NA
+7d El modelo de 7b tiene una respuesta (ALT); 7c analiza conjuntamente ALT y AST. Pillai evalua el efecto conjunto de sede sin atribuirlo a una enzima individual.
+
+PREGUNTA 8. PCA Y K-MEDIAS
+8a-8b Variables estandarizadas (media 0, DE 1); aprendizaje no supervisado porque no hay etiqueta resultado a predecir. Varianza CP1=57.298%; CP2=33.5147%; acumulada=90.8127%
+8c Tamano de los tres grupos:
+
+ 1  2  3 
+54 50 46 
+RStudioGD 
+        2 
+8d Medias originales por grupo:
+  grupo     alt     ast     ggt       tg     hdl
+1     1 24.0407 21.9389 20.8370  94.9981 61.2741
+2     2 33.4100 30.5520 38.9620 223.0540 36.4180
+3     3 54.8674 49.0196 70.7326 133.5761 50.3130
+Describa el grupo con mayor media de TG junto con su media de HDL; los nombres de los grupos son etiquetas, no categorias clinicas validadas.
+
+PREGUNTA 9. DATOS FALTANTES E IMPUTACION
+9a IMC faltantes=30 de 150 (20%); n completo=120; pendiente IMC=2.48888; IC95%:
+      2.5 %  97.5 %
+imc 1.82287 3.15489
+   Estimate  Std. Error     t value    Pr(>|t|) 
+2.48888e+00 3.36263e-01 7.40159e+00 2.31686e-11 
+9b Imputacion PMM finalizada: m=20, maxit=10, seed=2026.
+9c Resultado combinado:
+         term    estimate std.error statistic      df     p.value      2.5 %     97.5 %   conf.low  conf.high
+1 (Intercept) -31.1293002  7.535797 -4.130857 136.625 6.26313e-05 -46.031184 -16.227417 -46.031184 -16.227417
+2         imc   2.5834457  0.301742  8.561774 136.601 2.05806e-14   1.986756   3.180135   1.986756   3.180135
+3        edad  -0.0474672  0.119010 -0.398849 133.204 6.90643e-01  -0.282862   0.187928  -0.282862   0.187928
+4       sedeB   3.3857710  2.438151  1.388663 135.278 1.67217e-01  -1.436052   8.207595  -1.436052   8.207595
+9d MAR significa que, condicionados a ALT, edad y sede observadas, la ausencia de IMC no depende del valor faltante no observado. Rubin combina incertidumbre dentro y entre imputaciones; no se promedian como si fueran una unica base.
+
+PREGUNTA 10. REPRODUCIBILIDAD
+10a sessionInfo guardada en resultados/sesion.txt; figuras guardadas en resultados/.
+10d Verificacion evento: conteo correcto eventos=88, censuras=152; si se cambia 0 a 1, eventos=240, censuras=0. El cambio es incorrecto porque censura no equivale a fallecimiento.
+
+RESULTADOS PRINCIPALES
+Pearson glucosa metodos r=0.997622, p=9.28829e-46
+Chi-cuadrado invasion-ganglio=31.4418, p=2.05504e-08
+IRR mitosis invasion=1.28633, p=7.57702e-07
+Log-rank p=0.0155068; Cox HR=1.11186; p=0.6476
+
+FIN DEL ANALISIS. Revise resultados/ y contraste los valores en el informe.

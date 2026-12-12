@@ -1,0 +1,13 @@
+VALIDACION ESTADISTICA DE REFERENCIA - DATOS SIMULADOS
+Esta salida se calculo con implementaciones equivalentes fuera de R para revisar los valores. Ejecute source("analisis.R") en RStudio para obtener la salida oficial de R, incluido sessionInfo(). La imputacion PMM y el etiquetado/tamano de grupos de k-medias pueden variar levemente entre implementaciones.
+
+P1: Pearson r=0.997622, p<0.001; lm intercepto=0.151054, pendiente=1.032917, R2=0.995250, prediccion(120)=124.1011; diferencia pareada media=4.7825, IC95%=3.8263 a 5.7387, t(39)=10.1171, p<0.001; limites de Bland-Altman=-1.0773 a 10.6423.
+P2: medias lotes A=99.6583, B=100.3583, C=104.2917; ANOVA F(2,33)=22.3058, p<0.001; Tukey A-B p=0.6218, C-A p<0.001, C-B p<0.001. Interaccion protocolo*horas F(2,42)=50.0942, p<0.001; medias tincion A/B a 6h=140.825/163.713, 12h=156.263/158.075, 24h=159.725/142.463; B-A 6h=22.8875 y 24h=-17.2625.
+P3: invasion 0: 19/149 ganglio positivo (12.8%); invasion 1: 41/91 (45.1%); chi2(1)=31.4418, p<0.001, esperada minima=22.75; OR cruda=5.6105, IC95%=2.9755 a 10.5791, p<0.001; OR ajustada=4.1200, IC95%=2.1166 a 8.0195, p<0.001.
+P4: Spearman rho=0.546439, p<0.001; Kendall tau-b=0.483182, p<0.001; odds proporcionales, OR por 10 puntos de Ki67=2.1206, IC95% Wald=1.6703 a 2.6922, p<0.001.
+P5: invasion ausente 872 mitosis/418.4 mm2=2.0841/mm2; presente 868/273.2=3.1772/mm2; IRR Poisson ajustada=1.2863, IC95%=1.1642 a 1.4213, p<0.001; dispersion Pearson=1.0562.
+P6: fallecimientos=88, censuras=152; KM S(24) ausencia=0.7669, presencia=0.6590; log-rank chi2(1)=5.8580, p=0.0155; Cox HR invasion=1.1119, IC95%=0.7057 a 1.7519, p=0.6476; prueba global PH aproximada chi2(3)=2.7008, p≈0.4401.
+P7: ALT sede B-A no ajustado=10.2747 U/L, IC95%=5.8980 a 14.6513, p<0.001; ajustado por edad=6.0957, IC95%=0.3525 a 11.8389, p=0.0377; MANOVA sede tras edad: Pillai=0.1839, F(2,146)=16.4511, p<0.001.
+P8: PCA CP1=57.298%, CP2=33.515%, acumulado=90.813%; k-medias de referencia n=(46,50,54). Medias ALT, AST, GGT, TG, HDL: grupo con TG mas alto=(33.41,30.55,38.96,223.05,36.42).
+P9: IMC faltante=30/150 (20%); casos completos n=120, pendiente IMC=2.4889, IC95%=1.8229 a 3.1549, p<0.001. PMM independiente m=20: pendiente aproximada=2.5356, EE=0.3111, IC95%=1.9255 a 3.1457, p<0.001; confirmar en salida mice de R.
+P10: evento original: 88 fallecimientos y 152 censuras; recodificar 0 a 1 produce 240 eventos y 0 censuras y es incorrecto.
