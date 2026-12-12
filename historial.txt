@@ -1,0 +1,6 @@
+Historial local reproducible
+Rama actual al cerrar la evidencia: solucion-lrpd3
+Rama base: main
+5306dec (HEAD -> solucion-lrpd3) Agregar evidencia de rama e historial
+36cf251 Resolver incisos y documentar evidencia del analisis
+9c20713 (main) Agregar estructura del proyecto y datos simulados
